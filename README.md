@@ -66,7 +66,7 @@ Project photos and testimonial text are placeholders until real project media is
    - move the domain's nameservers to Cloudflare (recommended — free plan is fine), or
    - add the CNAME record Cloudflare shows you at your current DNS provider.
 3. SSL is issued automatically. Wait for DNS to propagate, then the site is live on your domain.
-4. Optional but recommended: set `site: 'https://your-domain'` in `astro.config.mjs` so canonical/Open Graph URLs are absolute, then push again.
+4. Optional but recommended: `site: 'https://dmr-constructions.com'` is already set in `astro.config.mjs` for canonical/Open Graph URLs.
 
 ## Notes
 
