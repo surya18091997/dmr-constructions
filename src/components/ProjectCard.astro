@@ -1,0 +1,78 @@
+---
+import { statusLabels, type Project } from '../data/projects';
+
+interface Props {
+  project: Project;
+}
+const { project } = Astro.props;
+const t = project.testimonial;
+---
+
+<article class="proj" data-status={project.status}>
+  <button
+    class="proj-photo"
+    data-photo={project.image}
+    data-title={project.photoTitle}
+    aria-label={`View larger: ${project.title}`}
+  >
+    <img src={project.image} alt={project.alt} loading="lazy" />
+    <span class={`status ${project.status}`}><i></i>{statusLabels[project.status]}</span>
+  </button>
+  <div class="proj-body">
+    <h3>{project.title}</h3>
+    <p>{project.meta}</p>
+    {
+      project.chips && (
+        <div class="proj-meta">
+          {project.chips.map((chip) => (
+            <span class="chip">{chip}</span>
+          ))}
+        </div>
+      )
+    }
+    {
+      project.progress && (
+        <div class="progress">
+          <div class="progress-top">
+            <span>{project.progress.stage}</span>
+            <span>{project.progress.percent}%</span>
+          </div>
+          <div
+            class="progress-bar"
+            role="img"
+            aria-label={`${project.progress.percent} percent complete`}
+          >
+            <i data-w={project.progress.percent} />
+          </div>
+        </div>
+      )
+    }
+  </div>
+  <div class="attached">
+    <span class="qmark" aria-hidden="true">”</span>
+    <p class="attached-label">{t.label}</p>
+    {t.stars && <div class="stars" aria-label="5 star rating">★★★★★</div>}
+    <blockquote>{t.quote}</blockquote>
+    <div class="tst-person">
+      <span class="avatar" aria-hidden={t.clientPhoto ? undefined : 'true'}>
+        {t.clientPhoto ? <img src={t.clientPhoto} alt={t.clientName} loading="lazy" /> : t.initials}
+      </span>
+      <span>
+        <strong>{t.clientName}</strong>
+        <span>{t.clientMeta}</span>
+      </span>
+    </div>
+    {
+      t.video && (
+        <button class="video-pill" data-video aria-label="Watch video testimonial — add client video here">
+          <span class="vp-play" aria-hidden="true">
+            <svg width="12" height="14" viewBox="0 0 30 34" fill="none">
+              <path d="M2 2 L28 17 L2 32 Z" fill="#0b5fc0" />
+            </svg>
+          </span>
+          Watch the video testimonial
+        </button>
+      )
+    }
+  </div>
+</article>

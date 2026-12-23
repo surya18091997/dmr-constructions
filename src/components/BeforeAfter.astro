@@ -1,0 +1,35 @@
+---
+---
+
+<section class="pt-0">
+  <div class="wrap ba-grid">
+    <div class="reveal">
+      <p class="eyebrow"><span class="dia"></span>Site to finish</p>
+      <h2>Drag to see the <em>transformation</em></h2>
+      <p class="lede">
+        From raw slab and scaffolding to a finished living space — this is the journey every DMR
+        project takes. Slide across to compare the structure stage with the final interior.
+      </p>
+      <p class="ba-hint"><i></i>Use the slider, or focus it and press the arrow keys.</p>
+    </div>
+    <div class="reveal" style="--d:.1s">
+      <div class="ba" id="baBox">
+        <img src="/images/slab-work.jpg" alt="Structure stage: workers casting a concrete slab on site" loading="lazy" />
+        <img
+          class="ba-after"
+          id="baAfter"
+          src="/images/home-interiors.jpg"
+          alt="Finished stage: completed living room interior"
+          loading="lazy"
+        />
+        <span class="ba-tag before">Structure</span>
+        <span class="ba-tag after">Finished</span>
+        <span class="ba-line" id="baLine" aria-hidden="true"></span>
+        <span class="ba-handle" id="baHandle" aria-hidden="true">
+          <svg width="24" height="16" viewBox="0 0 24 16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M8 2L2 8l6 6M16 2l6 6-6 6"></path></svg>
+        </span>
+        <input type="range" id="baRange" min="0" max="100" value="50" aria-label="Reveal finished interior" />
+      </div>
+    </div>
+  </div>
+</section>

@@ -1,0 +1,45 @@
+---
+import { processSteps } from '../data/content';
+
+// Steps render server-side (SEO / no-JS friendly); main.ts wires up
+// tab switching, the progress line and prev/next from the same data
+// via the JSON embedded below.
+const first = processSteps[0];
+---
+
+<section id="process">
+  <div class="wrap">
+    <div class="reveal">
+      <p class="eyebrow"><span class="dia"></span>How it works</p>
+      <h2>Five steps to <em>handover</em></h2>
+    </div>
+    <div class="process-line" aria-hidden="true"><i id="processFill"></i></div>
+    <div class="steps reveal" role="tablist" aria-label="Construction process steps" id="steps">
+      {
+        processSteps.map((step, i) => (
+          <button class="step-btn" role="tab" aria-selected={i === 0 ? 'true' : 'false'} data-step={i}>
+            <b>0{i + 1}</b>
+            <span>{step.title}</span>
+          </button>
+        ))
+      }
+    </div>
+    <div class="step-detail reveal" id="stepDetail" aria-live="polite">
+      <div>
+        <p class="eyebrow"><span class="dia"></span>Step 01 of 05</p>
+        <h3>{first.title}</h3>
+      </div>
+      <div>
+        <p>{first.detail}</p>
+        <ul>
+          {first.points.map((point) => <li>{point}</li>)}
+        </ul>
+      </div>
+    </div>
+    <div class="step-nav">
+      <button id="stepPrev" disabled>← Previous step</button>
+      <button id="stepNext">Next step →</button>
+    </div>
+  </div>
+  <script type="application/json" id="processData" set:html={JSON.stringify(processSteps)} />
+</section>

@@ -1,0 +1,62 @@
+---
+const stripItems = ['Residential', 'Commercial', 'Interiors', 'Renovation', 'Structural Work', 'Turnkey Handover'];
+---
+
+<section class="hero">
+  <div class="hero-ghost" id="heroGhost" aria-hidden="true">DMR</div>
+  <div class="wrap hero-grid">
+    <div class="hero-copy">
+      <p class="eyebrow"><span class="dia"></span>Civil engineering · Design · Build</p>
+      <h1>We build it <em>right</em>, from foundation to finish.</h1>
+      <p class="hero-sub">
+        DMR Constructions handles residential homes, commercial buildings, interiors and renovation
+        under one roof — with an engineer supervising your site, stage-wise updates, and buildings
+        we are proud to show you.
+      </p>
+      <div class="hero-cta">
+        <a class="btn" href="#projects">See our work <span class="arr">→</span></a>
+        <a class="btn ghost" href="#process">How we work</a>
+      </div>
+      <div class="hero-points">
+        <span><i></i>Engineer-supervised sites</span>
+        <span><i></i>Stage-wise payments</span>
+        <span><i></i>Site updates with photos</span>
+      </div>
+    </div>
+
+    <div class="hero-visual" id="heroVisual">
+      <div class="hero-stack" id="heroStack">
+        <div class="hero-frame" aria-hidden="true"></div>
+        <div class="hero-main">
+          <img
+            src="/images/hero-construction.jpg"
+            alt="Multi-storey building under construction with tower cranes and workers in safety gear"
+            fetchpriority="high"
+          />
+        </div>
+        <div class="hero-sub-img">
+          <img src="/images/independent-house.jpg" alt="Completed modern two-storey independent house" />
+        </div>
+        <div class="glass-chip chip-a">
+          <span class="dot" aria-hidden="true">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round"><path d="M4 21V8l8-5 8 5v13"></path><path d="M9 21v-6h6v6"></path></svg>
+          </span>
+          <span><b>One team</b><span>Planning to handover</span></span>
+        </div>
+        <div class="glass-chip chip-b">
+          <span class="dot" aria-hidden="true">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5l5 5L20 6.5"></path></svg>
+          </span>
+          <span><b>Engineer checked</b><span>Every stage, on site</span></span>
+        </div>
+      </div>
+    </div>
+  </div>
+  <a class="scroll-cue" href="#services">Scroll</a>
+</section>
+
+<div class="strip" aria-hidden="true">
+  <div class="strip-track" id="stripTrack">
+    {stripItems.map((item) => <span>{item} <i></i></span>)}
+  </div>
+</div>

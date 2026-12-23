@@ -1,0 +1,27 @@
+---
+import { whyDmr } from '../data/content';
+---
+
+<section class="why">
+  <div class="wrap">
+    <div class="reveal">
+      <p class="eyebrow"><span class="dia"></span>Why DMR</p>
+      <h2>Built like engineers,<br />handed over <em>with pride</em></h2>
+      <p class="lede mt-4">
+        Most construction stress comes from three things: vague plans, silent sites and surprise
+        bills. We designed our process to remove all three.
+      </p>
+    </div>
+    <div class="why-grid">
+      {
+        whyDmr.map((cell, i) => (
+          <div class="why-cell reveal" style={i ? `--d:${(i * 0.07).toFixed(2)}s` : undefined}>
+            <div class="num">{cell.num}</div>
+            <h3>{cell.title}</h3>
+            <p>{cell.detail}</p>
+          </div>
+        ))
+      }
+    </div>
+  </div>
+</section>

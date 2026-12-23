@@ -1,0 +1,69 @@
+---
+import { faqs } from '../data/content';
+
+const serviceOptions = [
+  'Residential Construction',
+  'Commercial Building',
+  'Interiors',
+  'Renovation',
+  'Not sure yet',
+];
+---
+
+<section id="quote" class="bg-dmr-surface dark:bg-[#081d33]">
+  <div class="wrap faq-quote">
+    <div class="reveal">
+      <p class="eyebrow"><span class="dia"></span>Questions</p>
+      <h2>Before you <em>build</em></h2>
+      <div class="mt-7">
+        {
+          faqs.map((faq) => (
+            <details>
+              <summary>{faq.q}</summary>
+              <p>{faq.a}</p>
+            </details>
+          ))
+        }
+      </div>
+    </div>
+
+    <div class="reveal" style="--d:.1s">
+      <p class="eyebrow"><span class="dia"></span>Get a quote</p>
+      <h2>Tell us about<br />your <em>project</em></h2>
+      <p class="lede">Fill this in and we'll prepare a ready-to-send enquiry with your details.</p>
+      <form id="quoteForm" class="form-grid mt-6">
+        <div>
+          <label for="qName">Your name</label>
+          <input id="qName" type="text" autocomplete="name" required placeholder="e.g. Arun Kumar" />
+        </div>
+        <div>
+          <label for="qPhone">Phone / WhatsApp</label>
+          <input id="qPhone" type="tel" autocomplete="tel" required placeholder="e.g. 98XXXXXXXX" />
+        </div>
+        <div>
+          <label for="qService">Service needed</label>
+          <select id="qService">
+            {serviceOptions.map((option) => <option>{option}</option>)}
+          </select>
+        </div>
+        <div>
+          <label for="qPlace">Site location</label>
+          <input id="qPlace" type="text" placeholder="Area / city" />
+        </div>
+        <div class="full">
+          <label for="qMsg">Project details</label>
+          <textarea id="qMsg" rows="4" placeholder="Plot size, floors planned, timeline, anything else…"></textarea>
+        </div>
+        <div class="full">
+          <button class="btn w-full" type="submit">Prepare my enquiry <span class="arr">→</span></button>
+        </div>
+      </form>
+      <div class="output" id="quoteOutput" aria-live="polite"></div>
+      <div class="output-actions" id="quoteActions">
+        <button class="btn dark" id="copyQuote">Copy enquiry</button>
+        <button class="btn dark" id="downloadQuote">Download as text</button>
+        <span class="note" id="copyStatus" role="status"></span>
+      </div>
+    </div>
+  </div>
+</section>

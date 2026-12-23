@@ -1,0 +1,117 @@
+---
+import { projects } from '../data/projects';
+import ProjectCard from './ProjectCard.astro';
+
+const tabs = [
+  { id: 'all', label: 'All projects' },
+  { id: 'done', label: 'Completed' },
+  { id: 'ongoing', label: 'Ongoing' },
+  { id: 'upcoming', label: 'Upcoming' },
+];
+---
+
+<section id="projects">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div>
+        <p class="eyebrow"><span class="dia"></span>Work done</p>
+        <h2>Swipe through our<br />buildings &amp; <em>their stories</em></h2>
+      </div>
+      <p class="lede">
+        Completed, ongoing and upcoming projects in one swipeable deck — and every finished building
+        carries its client's testimonial attached right below it. Swipe, drag, or use the arrows.
+      </p>
+    </div>
+
+    <div class="tabs reveal" role="tablist" aria-label="Filter projects by status">
+      {
+        tabs.map((tab, i) => (
+          <button class="tab" role="tab" aria-selected={i === 0 ? 'true' : 'false'} data-pfilter={tab.id}>
+            {tab.label}
+          </button>
+        ))
+      }
+    </div>
+
+    <div class="swipe-wrap reveal">
+      <div
+        class="swipe-track"
+        id="swipeTrack"
+        tabindex="0"
+        role="region"
+        aria-label="Swipeable projects with client testimonials. Use left and right arrow keys to browse."
+      >
+        {projects.map((project) => <ProjectCard project={project} />)}
+
+        <article class="proj add-slot" data-status="all">
+          <span class="plus" aria-hidden="true">+</span>
+          <h3>Add your next building</h3>
+          <p>
+            Swipe to the end and this space is ready for DMR's next project — photo, location,
+            status, and its client's testimonial attached below it.
+          </p>
+        </article>
+      </div>
+
+      <div class="swipe-controls">
+        <span class="swipe-hint"><i></i>Swipe or drag to browse</span>
+        <div class="dots" id="swipeDots" aria-label="Project navigation"></div>
+        <div class="swipe-nav">
+          <button class="swipe-btn" id="swipePrev" aria-label="Previous project">←</button>
+          <span class="swipe-count" id="swipeCount" aria-live="polite">1 / {projects.length + 1}</span>
+          <button class="swipe-btn" id="swipeNext" aria-label="Next project">→</button>
+        </div>
+      </div>
+    </div>
+    <p class="note reveal mt-5">
+      Project photos and testimonials above are illustrative placeholders — swap in DMR's actual
+      building photos, client names, quotes and videos as each project moves from upcoming →
+      ongoing → completed.
+    </p>
+  </div>
+</section>
+
+<dialog id="lightbox" aria-label="Photo viewer">
+  <div class="lb-wrap">
+    <img id="lbImg" src="/images/hero-construction.jpg" alt="Selected project photo" />
+    <div class="dlg-bar">
+      <div>
+        <strong id="lbTitle"></strong>
+        <div class="count" id="lbCount"></div>
+      </div>
+      <div class="lb-btns">
+        <button id="lbPrev" aria-label="Previous photo">←</button>
+        <button id="lbNext" aria-label="Next photo">→</button>
+        <button id="lbClose" aria-label="Close photo">✕</button>
+      </div>
+    </div>
+  </div>
+</dialog>
+
+<dialog id="videoDialog" aria-label="Video testimonial">
+  <div class="video-dialog-box">
+    <div class="play mx-auto mb-6" aria-hidden="true">
+      <svg width="30" height="34" viewBox="0 0 30 34" fill="none">
+        <path d="M2 2 L28 17 L2 32 Z" fill="#0b5fc0" />
+      </svg>
+    </div>
+    <h3 class="text-[2rem]">Video testimonial slot</h3>
+    <p class="text-[#bcd6f2]">
+      This is where a client's video will play — record a short walkthrough with the client at
+      handover and drop the video in here, with their name, location and project.
+    </p>
+    <button class="btn mt-2" id="videoClose">Close</button>
+  </div>
+</dialog>
+
+<style>
+  .video-dialog-box {
+    background: linear-gradient(160deg, var(--navy2), var(--navy));
+    color: var(--onnavy);
+    padding: 2.6rem 2.2rem;
+    max-width: min(560px, 92vw);
+    text-align: center;
+    border-radius: 22px;
+    border: 1px solid rgba(201, 164, 92, 0.5);
+  }
+</style>

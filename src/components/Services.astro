@@ -1,0 +1,69 @@
+---
+import { services } from '../data/services';
+
+const tabs = [
+  { id: 'all', label: 'All services' },
+  { id: 'residential', label: 'Residential' },
+  { id: 'commercial', label: 'Commercial' },
+  { id: 'interiors', label: 'Interiors' },
+  { id: 'renovation', label: 'Renovation' },
+];
+---
+
+<section id="services">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div>
+        <p class="eyebrow"><span class="dia"></span>What we do</p>
+        <h2>All services,<br />one <em>accountable</em> team</h2>
+      </div>
+      <p class="lede">
+        Pick a service to see what's included. Every project starts with a site visit and a clear
+        written estimate — then we build exactly to it. Hover a card to feel the depth; tap Enquire
+        and we pre-fill your quote.
+      </p>
+    </div>
+
+    <div class="tabs reveal" role="tablist" aria-label="Filter services">
+      {
+        tabs.map((tab, i) => (
+          <button class="tab" role="tab" aria-selected={i === 0 ? 'true' : 'false'} data-filter={tab.id}>
+            {tab.label}
+          </button>
+        ))
+      }
+    </div>
+
+    <div class="svc-grid">
+      {
+        services.map((svc, i) => (
+          <article class="svc tilt reveal" data-cat={svc.id} style={i % 2 ? '--d:.08s' : undefined}>
+            <div class="svc-img">
+              <img src={svc.image} alt={svc.alt} loading="lazy" />
+              <span class="svc-num">
+                <small>Service</small>
+                {svc.num}
+              </span>
+            </div>
+            <div class="svc-body">
+              <h3>{svc.title}</h3>
+              <p>{svc.description}</p>
+              <ul>
+                {svc.includes.map((item) => (
+                  <li>{item}</li>
+                ))}
+              </ul>
+              <div class="svc-foot">
+                <span>{svc.footnote}</span>
+                <button class="link-btn" data-quote={svc.quoteValue}>
+                  Enquire <span class="arr">→</span>
+                </button>
+              </div>
+            </div>
+            <span class="glare" aria-hidden="true" />
+          </article>
+        ))
+      }
+    </div>
+  </div>
+</section>
